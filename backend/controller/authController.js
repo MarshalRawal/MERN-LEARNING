@@ -1,5 +1,6 @@
 import Item  from "../model/db.js";
 import jwt from "jsonwebtoken";
+import bcrypt from "bcryptjs";
 export default async function insertUser(req,res){
     try{
     const {fullName,userName,gender,contact,email,password} = req.body;
@@ -36,13 +37,13 @@ catch(error){
 export async function loginUser(req,res){
     try{
     const {email,password} = req.body;
-    const user  = await Item.findOne(email.email);
+    const user  = await Item.findOne({email});
     if(!user){
-        res.status(400).json({message:"Invalid Email or Password"});
+        return res.status(400).json({message:"Invalid Email or Password"});
     }
     const isMatch = await bcrypt.compare(password,user.password);
     if(!isMatch){
-        res.status(400).json({message:"Invalid Email or Password"});
+        return res.status(400).json({message:"Invalid Email or Password"});
     }
     const token = jwt.sign(
         {id:user._id},
@@ -54,7 +55,7 @@ export async function loginUser(req,res){
         token,
         user:{
             id:user._id,
-            name:user.name,
+            name:user.userName,
             email:user.email
         }
     });

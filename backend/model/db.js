@@ -3,7 +3,7 @@ import bcrypt from "bcryptjs";
 const ItemSchema = mongoose.Schema({
     fullName:{
         type:String,
-        required:[true,"Please Enter a Username:"],
+        required:[true,"Please Enter a Full Name:"],
         trim:true,
         minlength:[4,"fullName must atleast be 4 characters long: "],
         maxlength:[50,"fullName must be below 50 characters"]
@@ -17,7 +17,7 @@ const ItemSchema = mongoose.Schema({
     },
     gender:{
         type:String,
-        enum:["Male","Female","Other","Prefer not to say"],
+        enum:["male","female","other","prefer not to say","Male","Female","Other","Prefer not to say"],
         required:[true,"Please Enter your gender"],
     },
     contact:{

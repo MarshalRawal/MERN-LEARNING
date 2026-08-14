@@ -11,7 +11,7 @@ export default function protectRoute(req,res,next) {
     next();
     }
     catch(error){
-        res.status(400).json({message:"Invalid or Expired Token"});
+        res.status(401).json({message:"Invalid or Expired Token"});
     }
 
 }
